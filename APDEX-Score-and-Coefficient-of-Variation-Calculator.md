@@ -8,6 +8,10 @@ Given a Tolerated threshold that you specify, the Application Performance Index 
 
 ![Apdex Rating vs Score](https://github.com/rbourga/rbourga-jmeter-plugins/blob/main/apdex_coeffvar_calculator/wiki_images/apdex_ratings.PNG)
 
+# Coefficient of Variation
+The [Coeeficient of Variation (CoV)](https://en.wikipedia.org/wiki/Coefficient_of_variation) will give you the variability of your test results. A low CoV inidcates a consistent and predictable application (good). The following table may serve as a guideline in your decision-making process whether the amount of variation is within a reasonable range or if it might be considered excessive:
+
+![CoV Ratings](https://github.com/rbourga/rbourga-jmeter-plugins/blob/main/apdex_coeffvar_calculator/wiki_images/cov_ratings.PNG)
 
 # Usage
 ## 
