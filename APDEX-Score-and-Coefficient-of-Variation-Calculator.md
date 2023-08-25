@@ -35,7 +35,7 @@ By clicking on the "Save" button, the plugin will copy the results into a csv fi
 ## Via Command line
 In a script or in a Windows Powershell window, you can call the tool with the following command:
 
-**java -jar $env:JMETER_HOME\lib\cmdrunner-x.y.jar --tool ApdexCoV --input-file <filenameIn> --apdex-tgt-thold-secs <T> -- apdex-aql <ApdexMin> --cov-alim-pct <CoVMax>**
+**java -jar $env:JMETER_HOME\lib\cmdrunner-x.y.jar --tool ApdexCoV --input-file {filenameIn} --apdex-tgt-thold-secs {T} --apdex-aql {ApdexMin} --cov-alim-pct {CoVMax}**
 
 where:
 * cmdrunner-x.y.jar: version of the cmdrunner you have in your jmeter/lib directory;
