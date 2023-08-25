@@ -4,7 +4,7 @@ It lets you specifiy thresholds that will be used for a pass/fail test.
 It presents the results in a table so that this helps you in deciding how close or far your application is from your SLAs.
 
 # Apdex
-The Application Performance Index [Apdex](http://www.apdex.org/) defines [ratings](https://www.dynatrace.com/support/help/how-to-use-dynatrace/real-user-monitoring/basic-concepts/ratings/apdex-ratings/) from "Unacceptable" up to "Excellent" given a Tolerated threshold that you specify.
+The Application Performance Index [Apdex](https://www.apdex.org/) defines [ratings](https://www.dynatrace.com/support/help/how-to-use-dynatrace/real-user-monitoring/basic-concepts/ratings/apdex-ratings/) from "Unacceptable" up to "Excellent" given a Tolerated threshold that you specify.
 
 # Usage
 ## Input
