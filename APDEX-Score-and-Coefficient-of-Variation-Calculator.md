@@ -9,12 +9,22 @@ Given a Tolerated threshold that you specify, the Application Performance Index 
 ![Apdex Rating vs Score](https://github.com/rbourga/rbourga-jmeter-plugins/blob/main/apdex_coeffvar_calculator/wiki_images/apdex_ratings.PNG)
 
 # Coefficient of Variation
-The [Coeeficient of Variation (CoV)](https://en.wikipedia.org/wiki/Coefficient_of_variation) will give you the variability of your test results. A low CoV inidcates a consistent and predictable application (good). The following table may serve as a guideline in your decision-making process whether the amount of variation is within a reasonable range or if it might be considered excessive:
+The [Coefficient of Variation (CoV)](https://en.wikipedia.org/wiki/Coefficient_of_variation) will give you the variability of your test results. A low CoV indicates a consistent and predictable application (good). The following table may serve as a guideline in your decision-making process whether the amount of variation is within a reasonable range or if it might be considered excessive:
 
 ![CoV Ratings](https://github.com/rbourga/rbourga-jmeter-plugins/blob/main/apdex_coeffvar_calculator/wiki_images/cov_ratings.PNG)
 
 # Usage
-## 
+## Via the GUI
+### Adding the calculator to a Test Plan
+Add the plugin to a Test Plan via the "Add > Non-Test Elements" menu.
+### Specify the input fields
+* **Apdex Target Threshold T (in seconds)**: default value is 4s.
+If your target threshold is in milliseconds, then convert it to seconds before entering T. For instance, if you want to check APIs against a threshold of 500ms, enter T as "0.5".
+* **Filename**: JMeter results file you want to analyze.
+### Specify your pass/fail criteria
+* **Apdex Acceptable Quality Level**: minimum score to pass (default is 0.85).
+* **Coefficient of Variation Acceptable Limi**t: maximum amount of variation to pass (default is 30%).
+Any samplers where their Apdex or Cov scores do not meet these criteria shall be marked as "failed" in the results table. By changing the default values, you can be more or less forgiving.
 
 ## Results table
 When the number of samples is less than 100, the plugin will mark them as "Small Group" as a precaution.
