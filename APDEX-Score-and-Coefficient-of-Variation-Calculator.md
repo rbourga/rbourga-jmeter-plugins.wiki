@@ -30,7 +30,21 @@ Any samplers where their Apdex or CoV scores do not meet these criteria shall be
 The plugin parses the data and shows the results in a grid, together with their Apdex and CoV ratings.
 When the number of samples is less than 100, the plugin will mark them as "Small Group" as a precaution.
 ### Save the calculation results in a CSV file
-By clicking on the "Save" button, the plugin will copy the results into a csv file which you can then import into your final test report.
+By clicking on the "Save" button, the plugin will copy the results into a csv file with a suffix of "_ApdexCoVScores.csv" to the input filename which you can then import into your final test report.
+
+## Via Command line
+In a script or in a Windows Powershell window, you can call the tool with the following command:
+
+**java -jar $env:JMETER_HOME\lib\cmdrunner-x.y.jar --tool ApdexCoV --input-file <filenameIn> --apdex-tgt-thold-secs <T> -- apdex-aql <ApdexMin> --cov-alim-pct <CoVMax>**
+
+where:
+* cmdrunner-x.y.jar: version of the cmdrunner you have in your jmeter/lib directory;
+* --input-file: full path to your JMeter results file;
+* --apdex-tgt-thold-secs: your Apdex Satisfied Threshold T in seconds;
+* --apdex-aql: your minimum Apdex score to pass (any number between 0 and 1);
+* --cov-alim-pct: your maximum variation to pass (e.g., 0.4 for 40%)
+
+The tool will save the results of the computation in an HTML file with a suffix of "_ApdexCoVScores.html" to the input filename which can be imported into CI/CD tools. It will return the number of failed samplers in the exit code, allowing to fail the build step in the CI/CD tool if the build process of the tool uses a non zero exit code as a failed indicator.
 
 # See also
 * Apdex in [Apache JMeter Dashboard](https://jmeter.apache.org/usermanual/generating-dashboard.html).
