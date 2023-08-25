@@ -24,11 +24,13 @@ If your target threshold is in milliseconds, then convert it to seconds before e
 ### Specify your pass/fail criteria
 * **Apdex Acceptable Quality Level**: minimum score to pass (default is 0.85).
 * **Coefficient of Variation Acceptable Limi**t: maximum amount of variation to pass (default is 30%).
-Any samplers where their Apdex or Cov scores do not meet these criteria shall be marked as "failed" in the results table. By changing the default values, you can be more or less forgiving.
 
-## Results table
+Any samplers where their Apdex or CoV scores do not meet these criteria shall be marked as "failed" in the results table. By changing the default values, you can be more or less forgiving.
+### Press the Calculate button
+The plugin parses the data and shows the results in a grid, together with their Apdex and CoV ratings.
 When the number of samples is less than 100, the plugin will mark them as "Small Group" as a precaution.
-You can export the table in to a file should you wish to add the Apdex and CoV results in your test report.
+### Save the calculation results in a CSV file
+By clicking on the "Save" button, the plugin will copy the results into a csv file which you can then import into your final test report.
 
 # See also
 * Apdex in [Apache JMeter Dashboard](https://jmeter.apache.org/usermanual/generating-dashboard.html).
