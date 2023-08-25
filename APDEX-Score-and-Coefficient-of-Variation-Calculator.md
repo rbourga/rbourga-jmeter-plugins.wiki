@@ -5,6 +5,7 @@ It presents the results in a table so that this helps you in deciding how close 
 
 # Apdex
 Given a Tolerated threshold that you specify, the Application Performance Index [Apdex](https://www.apdex.org/) returns a score between 0 and 1. It defines ratings from "Unacceptable" up to "Excellent" which will help you find out where your application stands out depending on its score:
+![Apdex Rating vs Score](https://github.com/rbourga/rbourga-jmeter-plugins/blob/main/apdex_coeffvar_calculator/wiki_images/apdex_ratings.PNG)
 
 
 # Usage
