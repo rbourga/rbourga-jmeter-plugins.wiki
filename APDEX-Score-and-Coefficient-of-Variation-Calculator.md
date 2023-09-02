@@ -16,7 +16,7 @@ The [Coefficient of Variation (CoV)](https://en.wikipedia.org/wiki/Coefficient_o
 # Usage
 ## Via the GUI
 ### Adding the calculator to a Test Plan
-Add the plugin to a Test Plan via the "Add > Non-Test Elements" menu.
+Add the plugin to a Test Plan via the "Add > Non-Test Elements" menu and select then "Apdex & Coefficient of Variation".
 ### Specify the input fields
 * **Apdex Target Threshold T (in seconds)**: default value is 4s.
 If your target threshold is in milliseconds, then convert it to seconds before entering T. For instance, if you want to check APIs against a threshold of 500ms, enter T as "0.5".
