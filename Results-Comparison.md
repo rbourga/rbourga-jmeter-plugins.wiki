@@ -24,7 +24,7 @@ Add the plugin to a Test Plan via the "Add > Non-Test Elements" menu and then se
 ### Specify your pass/fail criteria
 * **Cohen's d Acceptable Limit**: the maximum value for the test to pass (default is 1.2).
 
-Any comparison where their Cohen's d score is equal or above this limit shall be marked as "failed" in the results table. By changing the default value, you can be more or less forgiving.
+Any comparison where their Cohen's d is an increase in the response time equal or above this limit shall be marked as "failed" in the results table. By changing the default value, you can be more or less forgiving
 
 ### Press the Compare button
 The plugin will compare the means of the samplers in the Variation file to the ones in the Control file as per Cohen's d formula. Comparisons will only take place if there are at least two events per sampler in each file.
