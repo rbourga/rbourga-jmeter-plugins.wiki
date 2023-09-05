@@ -7,3 +7,24 @@ The plugin lets you specifiy a maximum acceptable threshold for Cohen's d that w
 The following table describes the possible actions that you can take given the computed value of Cohen's d between the Variation and Control versions of your application:
 
 ![Cohen's d table actions](https://github.com/rbourga/rbourga-jmeter-plugins/blob/main/ResultsComparison/CohenDEffectSize/wiki_images/cohensd_table.PNG)
+
+# Usage
+## Via the GUI
+### Adding the Comparator to a Test Plan
+Add the plugin to a Test Plan via the "Add > Non-Test Elements" menu and then select "Results Comparator".
+
+### Specify the Input fields
+* **Control File**: the baseline file.
+* **Variation File**: the file to compare.
+
+### Specify your pass/fail criteria
+* Cohen's d Acceptable Limit: the maximum value for the test to pass (default is 1.2).
+
+Any comparison where their Cohen's d score is equal or above this limit shall be marked as "failed" in the results table. By changing the default value, you can be more or less forgiving.
+
+### Press the Compare button
+The plugin will compare the means of the samplers in the Variation file to the ones in the Control file. Comparisons will only take place if there are at least two events per sampler in each file.
+
+The plugin also displays the Coefficient of Variation and the Error Rate in the two runs to help you make a call on the validity of the comparison. For instance, if the CoV of one of the runs is too high or if there are too many errors, than it may be better to run new tests.
+
+To help you gauge the global performance of the two runs, the plugin will also compute Cohen's d across all averages (i.e., average of averages) and give you an "OVERALL AVERAGE" score.
