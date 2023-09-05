@@ -1,0 +1,2 @@
+# Introduction
+This plugin measures the difference between the averages of two test runs using Cohen's d effect size. It quantifies the magnitude of the difference using Sawilowsky's rule of thumb. In order to help you make a call between the two runs, the plugin also displays the Coefficent of Variation and the Error rate of the results.
