@@ -18,7 +18,7 @@ Add the plugin to a Test Plan via the "Add > Non-Test Elements" menu and then se
 * **Variation File**: the file to compare.
 
 ### Specify your pass/fail criteria
-* Cohen's d Acceptable Limit: the maximum value for the test to pass (default is 1.2).
+* **Cohen's d Acceptable Limit**: the maximum value for the test to pass (default is 1.2).
 
 Any comparison where their Cohen's d score is equal or above this limit shall be marked as "failed" in the results table. By changing the default value, you can be more or less forgiving.
 
@@ -28,3 +28,23 @@ The plugin will compare the means of the samplers in the Variation file to the o
 The plugin also displays the Coefficient of Variation and the Error Rate in the two runs to help you make a call on the validity of the comparison. For instance, if the CoV of one of the runs is too high or if there are too many errors, than it may be better to run new tests.
 
 To help you gauge the global performance of the two runs, the plugin will also compute Cohen's d across all averages (i.e., average of averages) and give you an "OVERALL AVERAGE" score.
+
+### Save the Compare Results in a CSV file
+By clicking on the "Save" button, the plugin will copy the statistical results into a csv file in the same location of the Variation file with a suffix of "_CompareStats.csv" to the Variation filename which you can then import into your final test report.
+
+## Via Command line
+In a script or in a Windows Powershell window, you can call the tool with the following command:
+
+java -jar $env:JMETER_HOME\lib\cmdrunner-x.y.jar --tool ResultsCompare --ctrl-file {ControlFilename} --var-file {VariationFilename} --cohensd-alim {CohendMax}
+
+where:
+
+cmdrunner-x.y.jar: version of the cmdrunner you have in your jmeter/lib directory;
+--ctrl-file: full path to your JMeter Baseline results file;
+--var-file: full path to your JMeter Variation results file;
+--cohensd-alim: maximum acceptable Cohen's d to pass;
+
+The tool will save the results of the computation in an HTML file with a suffix of "_CompareStats.html" to the Variation filename which can be imported into CI/CD tools. It will return the number of failed comparisons in the exit code, allowing to fail the build step in the CI/CD tool if the build process of the tool uses a non zero exit code as a failed indicator.
+
+# See also
+[Coefficient of Variation](https://github.com/rbourga/rbourga-jmeter-plugins/wiki/APDEX-Score-and-Coefficient-of-Variation-Calculator#coefficient-of-variation)
