@@ -3,15 +3,18 @@ This JMeter plugin calculates both the Apdex Scores and the Coefficient of Varia
 It lets you specifiy thresholds that will be used for a pass/fail test.
 It presents the results in a table so that this helps you in deciding how close or far your application is from your SLAs.
 
-# Apdex
+## Apdex
 Given a Tolerated threshold that you specify, the Application Performance Index [Apdex](https://www.apdex.org/) returns a score between 0 and 1. It defines ratings from "Unacceptable" up to "Excellent" which will help you find out where your application stands out depending on its score:
 
 ![Apdex Rating vs Score](https://github.com/rbourga/rbourga-jmeter-plugins/blob/main/QualityAnalysis/ApdexCov/wiki_images/apdex_ratings.PNG)
 
-# Coefficient of Variation
+## Coefficient of Variation
 The [Coefficient of Variation (CoV)](https://en.wikipedia.org/wiki/Coefficient_of_variation) will give you the variability of your test results. A low CoV indicates a consistent and predictable application (good). The following table may serve as a guideline in your decision-making process whether the amount of variation is within a reasonable range or if it might be considered excessive:
 
 ![CoV Ratings](https://github.com/rbourga/rbourga-jmeter-plugins/blob/main/QualityAnalysis/ApdexCov/wiki_images/cov_ratings.PNG)
+
+## Recommendation
+The plugin assumes that the results to analyze are more or less "normal". However, usually bulk test results contain outliers which may bias the analysis. So it is recommended to parse the bulk results via the Outlier Detector plugin to remove the outliers and then run the Apdex and Cov quality analysis on the cleansed results.
 
 # Usage
 ## Via the GUI
