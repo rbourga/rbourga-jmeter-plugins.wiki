@@ -12,6 +12,9 @@ The following table describes the possible actions that you can take given the c
 
 ![Cohen's d table actions](https://github.com/rbourga/rbourga-jmeter-plugins/blob/main/ResultsComparison/CohenDEffectSize/wiki_images/cohensd_table.PNG)
 
+## Recommendation
+The plugin assumes both Control anď Variation results are more or less "normal". However, usually bulk test results contain outliers which may bias the comparison. So it is recommended to parse both A and B bulk results via the Outlier Detector plugin to remove the outliers and then run the comparison on the cleansed results.
+
 # Usage
 ## Via the GUI
 ### Adding the Comparator to a Test Plan
@@ -29,7 +32,7 @@ Any comparison where their Cohen's d is an increase in the response time equal o
 ### Press the Compare button
 The plugin will compare the means of the samplers in the Variation file to the ones in the Control file as per Cohen's d formula. Comparisons will only take place if there are at least two events per sampler in each file.
 
-The plugin will also displays the Coefficient of Variation and the Error Rate in the two runs to help you make a call on the validity of the comparison. For instance, if the CoV of one of the runs is too high or if there are too many errors, than it may be better to run new tests.
+The plugin will also displays the Coefficient of Variation and the Error Rate in the two runs to help you assess the validity of the comparison. For instance, if the CoV of one of the runs is too high or if there are too many errors, than it may be better to run new tests.
 
 To help you gauge the global performance of the two runs, the plugin will also compute Cohen's d across all averages (i.e., average of averages) and give you an "OVERALL AVERAGE" score.
 
