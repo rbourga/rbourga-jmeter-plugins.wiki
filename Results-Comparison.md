@@ -42,14 +42,14 @@ By clicking on the "Save" button, the plugin will copy the statistical results i
 ## Via Command line
 In a script or in a Windows Powershell window, you can call the tool with the following command:
 
-java -jar $env:JMETER_HOME\lib\cmdrunner-x.y.jar --tool ResultsCompare --ctrl-file {ControlFilename} --var-file {VariationFilename} --cohensd-alim {CohendMax}
+**java -jar $env:JMETER_HOME\lib\cmdrunner-x.y.jar --tool ResultsCompare --ctrl-file {ControlFilename} --var-file {VariationFilename} --cohensd-alim {CohendMax}**
 
 where:
 
-cmdrunner-x.y.jar: version of the cmdrunner you have in your jmeter/lib directory;
---ctrl-file: full path to your JMeter Baseline results file;
---var-file: full path to your JMeter Variation results file;
---cohensd-alim: maximum acceptable Cohen's d to pass;
+* cmdrunner-x.y.jar: version of the cmdrunner you have in your jmeter/lib directory;
+* --ctrl-file: full path to your JMeter Baseline results file;
+* --var-file: full path to your JMeter Variation results file;
+* --cohensd-alim: maximum acceptable Cohen's d to pass;
 
 The tool will save the results of the computation in an HTML file with a suffix of "_CompareStats.html" to the Variation filename which can be imported into CI/CD tools. It will return the number of failed comparisons in the exit code, allowing to fail the build step in the CI/CD tool if the build process of the tool uses a non zero exit code as a failed indicator.
 
