@@ -14,7 +14,7 @@ The [Coefficient of Variation (CoV)](https://en.wikipedia.org/wiki/Coefficient_o
 ![CoV Ratings](https://github.com/rbourga/rbourga-jmeter-plugins/blob/main/QualityAnalysis/ApdexCov/wiki/images/cov_ratings.png)
 
 ## Recommendation
-The plugin assumes that the results to analyze are more or less "normal". However, usually bulk test results contain outliers which may bias the analysis. So it is recommended to parse the bulk results via the Outlier Detector plugin to remove the outliers and then run the Apdex and Cov quality analysis on the cleansed results.
+The plugin assumes that the results to analyze are more or less "normal". However, usually bulk test results contain outliers in the right tail which may bias the analysis. So it is recommended to remove the outliers from the bulk results with the [Outlier Detector plugin](https://github.com/rbourga/rbourga-jmeter-plugins/wiki/Right-Tail-Outlier-Detection) and and then run the Apdex and Cov quality analysis on the cleansed results.
 
 # Usage
 ## Via the GUI
