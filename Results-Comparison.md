@@ -10,10 +10,10 @@ Finally, it presents the results of the analysis in a table that you can import 
 ## Description of magnitudes for d
 The following table describes the possible actions that you can take given the computed value of Cohen's d between the Variation and Control versions of your application:
 
-![Cohen's d table actions](https://github.com/rbourga/rbourga-jmeter-plugins/blob/main/ResultsComparison/CohenDEffectSize/wiki_images/cohensd_table.PNG)
+![Cohen's d table actions](https://github.com/rbourga/rbourga-jmeter-plugins/blob/main/ResultsComparison/CohenDEffectSize/wiki/images/cohensd_table.png)
 
 ## Recommendation
-The plugin assumes both Control anď Variation results are more or less "normal". However, usually bulk test results contain outliers which may bias the comparison. So it is recommended to parse both A and B bulk results via the Outlier Detector plugin to remove the outliers and then run the comparison on the cleansed results.
+The plugin assumes both Control anď Variation results are more or less "normal". However, usually bulk test results contain outliers in the right tail which may bias the comparison. So it is recommended to remove the outliers in both A and B bulk results with the [Outlier Detector plugin](https://github.com/rbourga/rbourga-jmeter-plugins/wiki/Right-Tail-Outlier-Detection) and then run the comparison on the cleansed results.
 
 # Usage
 ## Via the GUI
