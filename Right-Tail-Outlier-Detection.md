@@ -42,7 +42,7 @@ By clicking on the "Save" button, the plugin will copy the truncation results in
 ## Via Command Line
 In a script or in a Windows Powershell window, you can call the tool with the following command:
 
-java -jar $env:JMETER_HOME\lib\cmdrunner-x.y.jar --tool TukeyOutlierDetector --input-file {filenameIn} ----tukey-k {k} --rem-alim-pct {RemMaxPct}
+**java -jar $env:JMETER_HOME\lib\cmdrunner-x.y.jar --tool TukeyOutlierDetector --input-file {filenameIn} ----tukey-k {k} --rem-alim-pct {RemMaxPct}**
 
 where:
 
