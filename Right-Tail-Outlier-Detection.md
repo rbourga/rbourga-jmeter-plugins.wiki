@@ -7,7 +7,7 @@ The reasons as to why some data points are much slower than others in a test are
 
 The plugin will find the upper bounds of the samples by itself using [Tukey's fences](https://en.wikipedia.org/wiki/Outlier#Tukey's_fences). It will save the trimmed results and the outliers in two separate files. You can then use the trimmed results file for your performance analysis; you may also review the list of outliers to check for any potential issues.
 
-Finally, the upper bounds and the number of omitted samplers are displayed in a table which you can export should you wish to document the truncation process in your test report. In this table, when the number of samples that is left after the truncation is less than 100, the plugin will mark them as "Small Group" as a precaution.
+Finally, the upper bounds and the number of omitted samplers are displayed in a table which you can export should you wish to document the truncation process in your test report.
 
 ## Recommendation
 It is recommended to keep track of the samples that have been excluded from the results, e.g., across multiple tests, in order to determine if a pattern of concern is identified.
@@ -25,14 +25,34 @@ chose between k = 1.5 if you want to be very severe and remove all outliers or k
 ### Specify your pass/fail criteria
 * **Removal Acceptable Limit**: maximum percentage of excluded outliers to pass (default is 20%).
 There is no set number of outliers that can be unilaterally dismissed; adjust this threshold according to the Tukey k value that has been selected as well as to your testing environment. For example, by setting k = 1.5, you are using a high detection rate which may result with more than 20% of outliers.
+Any samples where the percentage of samples that have been excluded exceed this criteria shall be marked as "failed" in the results table.
 
-Any samples where the percentage of samples that have been excluded exceed this criteria shall be marked as "failed" in the results table. A "failed" truncation means too many outliers were detected and that you should investigate the events to see if this is acceptable or not.
+### Press the Detect button
+The plugin parses the data and shows the results of the truncation process in a grid. In this table, when the number of samples that is left after the truncation is less than 100, the plugin will mark them as "Small Group" as a precaution. A "failed" truncation means too many outliers were detected and that you should investigate the events to see if this is acceptable or not.
 
-Press the Calculate button
-The plugin parses the data and shows the results in a grid, together with their Apdex and CoV ratings. When the number of samples is less than 100, the plugin will mark them as "Small Group" as a precaution.
+The plugin will create two new files in the same folder of the original file:
+* one without the outliers with the suffix "**_WithoutUpperOutliers**" in the name;
+* one for the outliers with the suffix of "**_UpperOutliers**" in the name.
 
-Save the calculation results in a CSV file
-By clicking on the "Save" button, the plugin will copy the results into a csv file with a suffix of "_ApdexCoVScores.csv" to the input filename which you can then import into your final test report.
+You can now use the "WithoutUpperOutliers" file for your performance analysis instead of the initial results file. If you use the trimmed file for your performance evaluation, it is recommended to also add the truncation results in your test report to indicate this operation to the stake holders.
+
+### Save the truncation results in a CSV file
+By clicking on the "Save" button, the plugin will copy the truncation results into a csv file with a suffix of "_UpTrimSum.csv" to the input filename which you can then import into your final test report.
+
+## Via Command Line
+In a script or in a Windows Powershell window, you can call the tool with the following command:
+
+java -jar $env:JMETER_HOME\lib\cmdrunner-x.y.jar --tool TukeyOutlierDetector --input-file {filenameIn} ----tukey-k {k} --rem-alim-pct {RemMaxPct}
+
+where:
+
+cmdrunner-x.y.jar: version of the cmdrunner you have in your jmeter/lib directory;
+--input-file: full path to your JMeter results file;
+--tukey-k: Tukey k value (1.5 or 3);
+--apdex-aql: your minimum Apdex score to pass (any number between 0 and 1);
+--rem-alim-pct: your maximum dismissal to pass (e.g., 0.4 for 40%)
+
+The tool will save the cleansed results and the outliers in two separate files (see above) as well as save the results of the truncation in an HTML file with a suffix of "_UpTrimSum.html" to the input filename which can be imported into CI/CD tools. It will return the number of failed samplers in the exit code, allowing to fail the build step in the CI/CD tool if the build process of the tool uses a non zero exit code as a failed indicator.
 
 # See also
 * [Lighthouse Variability](https://github.com/GoogleChrome/lighthouse/blob/main/docs/variability.md)
