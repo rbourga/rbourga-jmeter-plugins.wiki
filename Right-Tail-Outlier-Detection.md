@@ -5,7 +5,7 @@ This plugin acts as a "low-pass filter": it will parse the results of your test 
 
 The reasons as to why some data points are much slower than others in a test are usually independent from the application under test and due to environmental issues such as ad-hoc network issues, jobs or tasks kicking off on the server under test in the middle of your test such as IIS Application Pool Recycles, Garbage Collection etc.
 
-The plugin will find the upper bounds of the samples by itself using [Tukey's fences](https://en.wikipedia.org/wiki/Outlier#Tukey's_fences). It will save the trimmed results and the outliers in two separate files. You can then use the trimmed results file for your performance analysis; you may also review the list of outliers to check for any potential issues.
+The plugin will find the upper bounds of the samples by itself using [Tukey's fences](https://en.wikipedia.org/wiki/Outlier#Tukey's_fences) and then remove the samplers which are bigger than the upper fence. It will save the trimmed results and the outliers in two separate files. You can then use the trimmed results file for your performance analysis; you may also review the list of outliers to check for any potential issues.
 
 Finally, the upper bounds and the number of omitted samplers are displayed in a table which you can export should you wish to document the truncation process in your test report.
 
