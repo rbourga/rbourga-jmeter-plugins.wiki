@@ -17,12 +17,14 @@ It is recommended to keep track of the samples that have been excluded from the 
 ### Adding the detector to a Test Plan
 Add the plugin to a Test Plan via the "Add > Non-Test Elements" menu and then select "Upper Outlier Removal".
 
-### Specify the input fields
-* **Tukey constant k**:
-You have the options between predefined constants and dynamic values:
-* typical constants of k are 1.5 if you want to be very severe and remove all outliers or 3 if you want to be less stringent and remove only the far out values.
-* if you are unsure which constant to use, you can let the plugin compute k dynamically by itself using [Carling's definition of k](https://aakinshin.net/posts/carling-outlier-detector/). With Carling, k depends on the sample size and usually varies between 0.99 (for 2 samples) up to 2.28 (for a large set).
-Default value is Carling's value.
+### Specify the Tukey constant k
+You have the options between predefined constants and dynamic values.
+* Typical constants of k are **1.5** if you want to be very severe and remove all outliers or **3** if you want to be less stringent and remove only the far out values.
+* If you are unsure which constant to use, you can let the plugin compute k dynamically by itself using [Carling's definition of k](https://aakinshin.net/posts/carling-outlier-detector/). With Carling, k depends on the sample size and usually varies between 0.99 (for 2 samples) up to 2.28 (for a large set).
+
+By default, the plugin will use Carling's value.
+
+### Specify the filename to analyze
 * **Filename**: JMeter results file you want to parse.
 
 ### Specify your pass/fail criteria
