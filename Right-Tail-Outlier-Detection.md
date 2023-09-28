@@ -53,7 +53,7 @@ where:
 
 * cmdrunner-x.y.jar: version of the cmdrunner you have in your jmeter/lib directory;
 * --input-file: full path to your JMeter results file;
-* --tukey-k: Tukey k value (0 for Carling), 1.5 or 3);
+* --tukey-k: Tukey k value (0 for Carling, 1.5 or 3);
 * --rem-alim-pct: your maximum dismissal to pass (e.g., 0.4 for 40%)
 
 The tool will save the cleansed results and the outliers in two separate files (see above) as well as save the results of the truncation in an HTML file with a suffix of "_UpTrimSum.html" to the input filename which can be imported into CI/CD tools. It will return the number of failed samplers in the exit code, allowing to fail the build step in the CI/CD tool if the build process of the tool uses a non zero exit code as a failed indicator.
