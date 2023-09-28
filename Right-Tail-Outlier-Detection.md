@@ -19,7 +19,10 @@ Add the plugin to a Test Plan via the "Add > Non-Test Elements" menu and then se
 
 ### Specify the input fields
 * **Tukey constant k**:
-chose between k = 1.5 if you want to be very severe and remove all outliers or k = 3 if you want to be less stringent and remove only the far out values. Default value is 3.
+You have the options between predefined constants and dynamic values:
+* typical constants of k are 1.5 if you want to be very severe and remove all outliers or 3 if you want to be less stringent and remove only the far out values.
+* if you are unsure which constant to use, you can let the plugin compute k dynamically by itself using [Carling's definition of k](https://aakinshin.net/posts/carling-outlier-detector/). With Carling, k depends on the sample size and usually varies between 0.99 (for 2 samples) up to 2.28 (for a large set).
+Default value is Carling's value.
 * **Filename**: JMeter results file you want to parse.
 
 ### Specify your pass/fail criteria
@@ -48,7 +51,7 @@ where:
 
 * cmdrunner-x.y.jar: version of the cmdrunner you have in your jmeter/lib directory;
 * --input-file: full path to your JMeter results file;
-* --tukey-k: Tukey k value (1.5 or 3);
+* --tukey-k: Tukey k value (0 for Carling), 1.5 or 3);
 * --rem-alim-pct: your maximum dismissal to pass (e.g., 0.4 for 40%)
 
 The tool will save the cleansed results and the outliers in two separate files (see above) as well as save the results of the truncation in an HTML file with a suffix of "_UpTrimSum.html" to the input filename which can be imported into CI/CD tools. It will return the number of failed samplers in the exit code, allowing to fail the build step in the CI/CD tool if the build process of the tool uses a non zero exit code as a failed indicator.
