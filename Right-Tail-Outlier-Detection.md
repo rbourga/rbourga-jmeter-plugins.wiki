@@ -1,5 +1,5 @@
 # Introduction
-This plugin acts as a "low-pass filter": it will parse the results of your test data and discard the samples at the top end so that when you use the "cleansed" data (i.e., without those upper outliers) for your statistical analysis, you will have a truer and more consistent picture of the application under test instead of your values being "skewed to the right" were you to use the original bulk results for your evaluation. The tool does not touch the samples at the lower end of the distribution.
+This plugin acts as a "low-pass filter": it will parse the results of your test data and discard the samples at the top end so that when you use the "cleansed" data (i.e., without those upper outliers) for your statistical analysis, you will have a truer and more consistent picture of the application under test instead of your values being "skewed to the right" were you to use the original bulk results for your evaluation. The tool does not touch the samples at the lower end of the distribution. Furthermore, to avoid noise and variability thay may be brought in by failed samplers, the trimming is done only on successful samplers.
 
 ![UpperOutlierRemoval](https://github.com/rbourga/rbourga-jmeter-plugins/blob/main/OutlierDetection/TukeyRightTailOutlierDetector/wiki/images/principle.jpg)
 
@@ -36,13 +36,13 @@ Any samples where the percentage of samples that have been excluded exceed this 
 The plugin parses the data and shows the results of the truncation process in a grid. In this table, when the number of samples that is left after the truncation is less than 100, the plugin will mark them as "Small Group" as a precaution. A "failed" truncation means too many outliers were detected and that you should investigate the events to see if this is acceptable or not.
 
 The plugin will create two new files in the same folder of the original file:
-* one without the outliers with the suffix "**_WithoutUpperOutliers**" in the name;
-* one for the outliers with the suffix of "**_UpperOutliers**" in the name.
+* one without the outliers with the suffix "**_True_WOupperOutliers**" in the name;
+* one for the outliers with the suffix of "**_True_UpperOutliers**" in the name.
 
-You can now use the "WithoutUpperOutliers" file for your performance analysis instead of the initial results file. If you use the trimmed file for your performance evaluation, it is recommended to also add the truncation results in your test report to indicate this operation to the stake holders.
+You can now use the "_True_WOupperOutliers" file for your performance analysis instead of the initial results file. If you use the trimmed file for your performance evaluation, it is recommended to also add the truncation results in your test report to indicate this operation to the stake holders.
 
 ### Save the truncation results in a CSV file
-By clicking on the "Save" button, the plugin will copy the truncation results into a csv file with a suffix of "_UpTrimSum.csv" to the input filename which you can then import into your final test report.
+By clicking on the "Save" button, the plugin will copy the truncation results into a csv file with a suffix of "__UpperTrimStats.csv" to the input filename which you can then import into your final test report.
 
 ## Via Command Line
 In a script or in a Windows Powershell window, you can call the tool with the following command:
@@ -56,7 +56,7 @@ where:
 * --tukey-k: Tukey k value (0 for Carling, 1.5 or 3);
 * --rem-alim-pct: your maximum dismissal to pass (e.g., 0.4 for 40%)
 
-The tool will save the cleansed results and the outliers in two separate files (see above) as well as save the results of the truncation in an HTML file with a suffix of "_UpTrimSum.html" to the input filename which can be imported into CI/CD tools. It will return the number of failed samplers in the exit code, allowing to fail the build step in the CI/CD tool if the build process of the tool uses a non zero exit code as a failed indicator.
+The tool will save the cleansed results and the outliers in two separate files (see above) as well as save the results of the truncation in an HTML file with a suffix of "_UpperTrimStats.html" to the input filename which can be imported into CI/CD tools. It will return the number of failed samplers in the exit code, allowing to fail the build step in the CI/CD tool if the build process of the tool uses a non zero exit code as a failed indicator.
 
 # See also
 * [Lighthouse Variability](https://github.com/GoogleChrome/lighthouse/blob/main/docs/variability.md)
