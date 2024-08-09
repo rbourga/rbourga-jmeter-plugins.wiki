@@ -17,6 +17,8 @@ It is recommended to keep track of the samples that have been excluded from the 
 ### Adding the detector to a Test Plan
 Add the plugin to a Test Plan via the "Add > Non-Test Elements" menu and then select "Upper Outlier Removal".
 
+![Outlier UI](https://github.com/rbourga/rbourga-jmeter-plugins/blob/main/OutlierDetection/TukeyRightTailOutlierDetector/wiki/images/Screenshot.png)
+
 ### Specify the Tukey constant k
 You have the options between predefined constants and dynamic values.
 * Typical constants of k are **1.5** if you want to be very severe and remove all outliers or **3** if you want to be less stringent and remove only the far out values.
