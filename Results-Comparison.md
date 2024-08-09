@@ -22,6 +22,8 @@ Furthermore, in order to avoid noise and variability brought by failed responses
 ### Adding the Comparator to a Test Plan
 Add the plugin to a Test Plan via the "Add > Non-Test Elements" menu and then select "Results Comparator".
 
+![Results Compare](https://github.com/rbourga/rbourga-jmeter-plugins/blob/main/ResultsComparison/CohenDEffectSize/wiki/images/Screenshot.png)
+
 ### Specify the Input fields
 * **Control File**: the baseline file A.
 * **Variation File**: the file to compare B.
