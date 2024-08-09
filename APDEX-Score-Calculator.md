@@ -12,6 +12,9 @@ Given a Tolerated threshold that you specify, the Application Performance Index 
 ## Via the GUI
 ### Adding the calculator to a Test Plan
 Add the plugin to a Test Plan via the "Add > Non-Test Elements" menu and select then "Apdex Score Calculator".
+
+![Apdex GUI](https://github.com/rbourga/rbourga-jmeter-plugins/blob/main/QualityAnalysis/Apdex/wiki/images/Screenshot.png)
+
 ### Specify the input fields
 * **Apdex Target Threshold T (in seconds)**: default value is 4s.
 If your target threshold is in milliseconds, then convert it to seconds before entering T. For instance, if you want to check APIs against a threshold of 500ms, enter T as "0.5".
