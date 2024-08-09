@@ -3,8 +3,6 @@ This plugin measures the difference between two test runs A (Control or Baseline
 
 The plugin lets you specifiy a maximum acceptable limit for the computed Cohen's d that will be used for a pass/fail test. 
 
-In order to help you make a call between the two runs, the plugin also displays the Coefficent of Variation and the Error rate of each version being compared.
-
 Finally, it presents the results of the analysis in a table that you can import into your test report.
 
 ## Description of magnitudes for d
@@ -35,8 +33,6 @@ Any comparison where their Cohen's d is an increase in the response time equal o
 
 ### Press the Compare button
 The plugin will compare the means of the samplers in the Variation file to the ones in the Control file as per Cohen's d formula. Comparisons will only take place if there are at least two events per sampler in each file.
-
-The plugin will also displays the Coefficient of Variation and the Error Rate in the two runs to help you assess the validity of the comparison. For instance, if the CoV of one of the runs is too high or if there are too many errors, than it may be better to run new tests.
 
 To help you gauge the global performance of the two runs, the plugin will also compute Cohen's d across all averages (i.e., average of averages) and give you an "OVERALL AVERAGE" score.
 
