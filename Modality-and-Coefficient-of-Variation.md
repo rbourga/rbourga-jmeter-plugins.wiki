@@ -1,5 +1,5 @@
 # Introduction
-This JMeter plugin tests the modality of samplers from a JMeter test results file and calculates their Coefficient of Variation.
+This JMeter plugin tests the modality of samplers from a JMeter test results file and calculates their Coefficient of Variation as well.
 It lets you specifiy thresholds that will be used for a pass/fail test.
 It presents the results in a table and lets you select samplers to generate their histogram should you wish to see their distribution to confirm the findings of the tool.
 
