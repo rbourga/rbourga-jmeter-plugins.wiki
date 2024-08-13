@@ -18,13 +18,18 @@ It is essential to check for the absence of multimodality in your test results a
 
 The goal of the plugin is to detect if there are multimodes in your test results or not. To do this, it follows the [mvalue-based modal test](https://www.brendangregg.com/FrequencyTrails/modes.html) approach by Brendan Gregg. Basically, the modal test compares the mvalue with a predefined threshold and makes a decision about multimodality. B. Gregg recommends using 2.4 as a signal that it is worth to manually investigate the distribution by visualising its histogram. In his [Lowland multimodality detection](https://aakinshin.net/posts/lowland-multimodality-detection/) post, Andrey Akinshin has been experimenting with the algorithm and suggests to use 2.8 to reduce the false-positive rate. It's hard to say which value is the best one in the general case and you may have to adjust the modality threshold to your System Under Test.
 
-Given that the algorithm doesn't produce reliable results, when a sampler is flagged as multimodal, B. Gregg recommends to visualize its histogram. The plugin lets you generate such a graph by a few clicks after which the histogram is shwon in a "Graph" tab.
+Given that the algorithm doesn't produce reliable results, when a sampler is flagged as multimodal, B. Gregg recommends to visualize its histogram. The plugin lets you generate such a graph by a few clicks after which the histogram is shown in a "Graph" tab.
 
 # Usage
 ## Via the GUI
 ### Adding the calculator to a Test Plan
-Add the plugin to a Test Plan via the "Add > Non-Test Elements" menu and select then "Apdex & Coefficient of Variation".
+Add the plugin to a Test Plan via the "Add > Non-Test Elements" menu and select then "Modality & Coefficient of Variation".
+
+![ModalityCoV](https://github.com/rbourga/rbourga-jmeter-plugins/blob/main/QualityAnalysis/MultimodalityCov/wiki/images/Screenshot.png)
+
 ### Specify the input fields
+
+
 * **Apdex Target Threshold T (in seconds)**: default value is 4s.
 If your target threshold is in milliseconds, then convert it to seconds before entering T. For instance, if you want to check APIs against a threshold of 500ms, enter T as "0.5".
 * **Filename**: JMeter results file you want to analyze.
