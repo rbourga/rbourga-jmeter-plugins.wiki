@@ -32,7 +32,6 @@ Add the plugin to a Test Plan via the "Add > Non-Test Elements" menu and select 
 ### Specify the input fields
 * **MValue Threshold**: default value is 2.4 (you may have to increase this value if too much false positives are reported).
 Any samplers having their mValue equal or higher than this threshold shall be deemed to be multimodal.
-### Specify your pass/fail criteria
 * **Coefficient of Variation Acceptable Limit**: maximum amount of variation to pass (default is 30%).
 * **Filename**: JMeter results file (without upper outliers and failed samplers) that you want to analyze.
 
