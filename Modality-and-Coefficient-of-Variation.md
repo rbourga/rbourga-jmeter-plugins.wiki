@@ -11,7 +11,7 @@ Furthermore, in order to avoid noise and variability brought by failed responses
 ## Coefficient of Variation
 The [Coefficient of Variation (CoV)](https://en.wikipedia.org/wiki/Coefficient_of_variation) will give you the variability of your test results. A low CoV indicates a consistent and predictable application (good). The following table may serve as a guideline in your decision-making process whether the amount of variation is within a reasonable range or if it might be considered excessive:
 
-![CoV Ratings](https://github.com/rbourga/rbourga-jmeter-plugins/blob/main/QualityAnalysis/ApdexCov/wiki/images/cov_ratings.png)
+![CoV Ratings](https://github.com/rbourga/rbourga-jmeter-plugins/blob/main/QualityAnalysis/MultimodalityCov/wiki/images/cov_ratings.png)
 
 ## Modality
 It is essential to check for the absence of multimodality in your test results as their presence will invalidate your test summary statistics; the average or mean etc. imply a central tendency which is often not the case.
