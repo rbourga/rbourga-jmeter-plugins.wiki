@@ -1,20 +1,24 @@
 # Introduction
-This JMeter plugin calculates both the Apdex Scores and the Coefficient of Variation of samplers from a JMeter test results file.
+This JMeter plugin tests the modality of samplers from a JMeter test results file and calculates their Coefficient of Variation.
 It lets you specifiy thresholds that will be used for a pass/fail test.
-It presents the results in a table so that this helps you in deciding how close or far your application is from your SLAs.
+It presents the results in a table and lets you select samplers if you wish to graph their distribution to confirm the findings of the tool by visu.
 
-## Apdex
-Given a Tolerated threshold that you specify, the Application Performance Index [Apdex](https://www.apdex.org/) returns a score between 0 and 1. It defines ratings from "Unacceptable" up to "Excellent" which will help you find out where your application stands out depending on its score:
+## Recommendation
+The plugin assumes that the results to analyze are more or less "normal". However, usually bulk test results contain outliers in the right tail which may bias the analysis. So it is recommended to remove the outliers from the bulk results with the [Outlier Detector plugin](https://github.com/rbourga/rbourga-jmeter-plugins/wiki/Right-Tail-Outlier-Detection) and and then run the Modality and CoV analysis on the cleansed results.
 
-![Apdex Rating vs Score](https://github.com/rbourga/rbourga-jmeter-plugins/blob/main/QualityAnalysis/ApdexCov/wiki/images/apdex_ratings.png)
+Furthermore, in order to avoid noise and variability brought by failed responses, it is better to focus on successful responses only.
 
 ## Coefficient of Variation
 The [Coefficient of Variation (CoV)](https://en.wikipedia.org/wiki/Coefficient_of_variation) will give you the variability of your test results. A low CoV indicates a consistent and predictable application (good). The following table may serve as a guideline in your decision-making process whether the amount of variation is within a reasonable range or if it might be considered excessive:
 
 ![CoV Ratings](https://github.com/rbourga/rbourga-jmeter-plugins/blob/main/QualityAnalysis/ApdexCov/wiki/images/cov_ratings.png)
 
-## Recommendation
-The plugin assumes that the results to analyze are more or less "normal". However, usually bulk test results contain outliers in the right tail which may bias the analysis. So it is recommended to remove the outliers from the bulk results with the [Outlier Detector plugin](https://github.com/rbourga/rbourga-jmeter-plugins/wiki/Right-Tail-Outlier-Detection) and and then run the Apdex and Cov quality analysis on the cleansed results.
+## Modality
+It is essential to check for the absence of multimodality in your test results as their presence will invalidate your test summary statistics; the average or mean etc. imply a central tendency which is often not the case.
+
+The goal of the plugin is to detect if there are multimodes in your test results or not. To do this, it follows the [mvalue-based modal test](https://www.brendangregg.com/FrequencyTrails/modes.html) approach by Brendan Gregg. Basically, the modal test compares the mvalue with a predefined threshold and makes a decision about multimodality. B. Gregg recommends using 2.4 as a signal that it is worth to manually investigate the distribution by visualising its histogram. In his [Lowland multimodality detection](https://aakinshin.net/posts/lowland-multimodality-detection/) post, Andrey Akinshin has been experimenting with the algorithm and suggests to use 2.8 to reduce the false-positive rate. It's hard to say which value is the best one in the general case and you may have to adjust the modality threshold to your System Under Test.
+
+Given that the algorithm doesn't produce reliable results, when a sampler is flagged as multimodal, B. Gregg recommends to visualize its histogram. The plugin lets you generate such a graph by a few clicks after which the histogram is shwon in a "Graph" tab.
 
 # Usage
 ## Via the GUI
