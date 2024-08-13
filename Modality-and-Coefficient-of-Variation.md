@@ -47,7 +47,10 @@ By clicking on the "Save" button, the plugin will copy the results into a csv fi
 
 ### Producing a Histogram
 In case some samplers are failed because they have been reported as multimodal, you can visualise the distribution of their response times in the "Graph" tab to check how many modes their histogram contains.
+
 To do this, select the "Rows" tab first and select the samplers you are interested in by ticking their "Check" column. Then select the "Graph" tab: the tool will display the histograms of the selected samplers.
+
+Below is an example of a histogram of a bimodal distribution.
 
 ![Histogram](https://github.com/rbourga/rbourga-jmeter-plugins/blob/main/QualityAnalysis/MultimodalityCov/wiki/images/Histogram.PNG)
 
@@ -63,6 +66,9 @@ where:
 * --cov-alim-pct: your maximum variation to pass (e.g., 0.4 for 40%)
 
 The tool will save the results of the computation in an HTML file with a suffix of "_ModalityCoV.html" to the input filename which can be imported into CI/CD tools. It will return the number of failed samplers in the exit code, allowing to fail the build step in the CI/CD tool if the build process of the tool uses a non zero exit code as a failed indicator.
+
+# Fixing multimodal samplers
+When you have multimodality in your test results, we recommend that you investigate the cause and refactor your test script by splitting the samplers as in many modes that there are in the histogram. For instance, if you have bimodality on a Payment api, you may split this sampler into two separate samplers with their respective names like "Payment-Fast" and "Payment-Slow". In separating the samplers for each mode, your statistical results will refelct the behaviour of the System Under Test in a more reliable way.
 
 # See also
 * [Frequency Trails: Modes and Modality](https://www.brendangregg.com/FrequencyTrails/modes.html)
