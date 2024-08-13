@@ -4,7 +4,7 @@ It lets you specifiy thresholds that will be used for a pass/fail test.
 It presents the results in a table and lets you select samplers to generate their histogram should you wish to see their distribution to confirm the findings of the tool.
 
 ## Recommendation
-The plugin assumes that the results to analyze are more or less "normal". However, usually bulk test results contain outliers in the right tail which may bias the analysis. So it is recommended to remove the outliers from the bulk results with the [Outlier Detector plugin](https://github.com/rbourga/rbourga-jmeter-plugins/wiki/Right-Tail-Outlier-Detection) and and then run the Modality and CoV analysis on the cleansed results.
+Usually bulk test results contain outliers in the right tail which may bias the analysis. So it is recommended to remove the outliers from the bulk results with the [Outlier Detector plugin](https://github.com/rbourga/rbourga-jmeter-plugins/wiki/Right-Tail-Outlier-Detection) and and then run the Modality and CoV analysis on the cleansed results.
 
 Furthermore, in order to avoid noise and variability brought by failed responses, it is better to focus on successful responses only.
 
