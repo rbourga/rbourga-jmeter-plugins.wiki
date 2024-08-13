@@ -53,8 +53,8 @@ where:
 * --mvalue-thold: your maximum mvalue for unimodality;
 * --cov-alim-pct: your maximum variation to pass (e.g., 0.4 for 40%)
 
-The tool will save the results of the computation in an HTML file with a suffix of "_ApdexCoVScores.html" to the input filename which can be imported into CI/CD tools. It will return the number of failed samplers in the exit code, allowing to fail the build step in the CI/CD tool if the build process of the tool uses a non zero exit code as a failed indicator.
+The tool will save the results of the computation in an HTML file with a suffix of "_ModalityCoV.html" to the input filename which can be imported into CI/CD tools. It will return the number of failed samplers in the exit code, allowing to fail the build step in the CI/CD tool if the build process of the tool uses a non zero exit code as a failed indicator.
 
 # See also
-* Apdex in [Apache JMeter Dashboard](https://jmeter.apache.org/usermanual/generating-dashboard.html).
-* [Apdex Ratings](https://www.dynatrace.com/support/help/how-to-use-dynatrace/real-user-monitoring/basic-concepts/ratings/apdex-ratings/)
+* [Frequency Trails: Modes and Modality](https://www.brendangregg.com/FrequencyTrails/modes.html)
+* [Lowland multimodality detection](https://aakinshin.net/posts/lowland-multimodality-detection/)
