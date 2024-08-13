@@ -18,6 +18,8 @@ It is essential to check for the absence of multimodality in your test results a
 
 The goal of the plugin is to detect if there are multimodes in your test results or not. To do this, it follows the [mvalue-based modal test](https://www.brendangregg.com/FrequencyTrails/modes.html) approach by Brendan Gregg. Basically, the modal test compares the mvalue with a predefined threshold and makes a decision about multimodality. B. Gregg recommends using 2.4 as a signal that it is worth to manually investigate the distribution by visualising its histogram. In his [Lowland multimodality detection](https://aakinshin.net/posts/lowland-multimodality-detection/) post, Andrey Akinshin has been experimenting with the algorithm and suggests to use 2.8 to reduce the false-positive rate. It's hard to say which value is the best one in the general case and you may have to adjust the modality threshold to your System Under Test.
 
+When computing the mvalue, the tool will arbitraly select a bin size following [Scott's normal reference rule.](https://en.wikipedia.org/wiki/Histogram#Scott's_normal_reference_rule) 
+
 Given that the algorithm doesn't produce reliable results, when a sampler is flagged as multimodal, B. Gregg recommends to visualize its histogram. The plugin lets you generate such a graph by a few clicks after which the histogram is shown in a "Graph" tab.
 
 # Usage
@@ -39,8 +41,16 @@ If any samplers are detected as multimodal or if their CoV score is higher than 
 ### Press the Calculate button
 The plugin parses the data and shows the results in a grid, together with their mValue and CoV ratings.
 
+If a sampler is wrongly reported as multimodal, you can set a new mValue threshold slightly above the mValue of this sampler and repeat the calculation. However, it is recommended to do this only after checking the histogram of this sampler to ensure it is truly unimodal. See further below how to produce the histogram.
+
 ### Save the calculation results in a CSV file
 By clicking on the "Save" button, the plugin will copy the results into a csv file with a suffix of "__ModalityCoV.csv" to the input filename which you can then import into your final test report.
+
+### Producing a Histogram
+In case some samplers are failed because they have been reported as multimodal, you can visualise the distribution of their response times in the "Graph" tab to check how many modes their histogram contains.
+To do this, select the "Rows" tab first and select the samplers you are interested in by ticking their "Check" column. Then select the "Graph" tab: the tool will display the histograms of the selected samplers.
+
+![Histogram](https://github.com/rbourga/rbourga-jmeter-plugins/blob/main/QualityAnalysis/MultimodalityCov/wiki/images/Histogram.PNG)
 
 ## Via Command line
 In a script or in a Windows Powershell window, you can call the tool with the following command:
@@ -58,3 +68,4 @@ The tool will save the results of the computation in an HTML file with a suffix 
 # See also
 * [Frequency Trails: Modes and Modality](https://www.brendangregg.com/FrequencyTrails/modes.html)
 * [Lowland multimodality detection](https://aakinshin.net/posts/lowland-multimodality-detection/)
+* [Histogram](https://en.wikipedia.org/wiki/Histogram)
