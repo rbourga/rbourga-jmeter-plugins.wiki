@@ -18,9 +18,17 @@ It is essential to check for the absence of multimodality in your test results a
 
 The goal of the plugin is to detect if there are multimodes in your test results;  it does not return the number of modes, but tells if multimodality is likely or not. To do this, it follows the [mvalue-based modal test](https://www.brendangregg.com/FrequencyTrails/modes.html) approach by Brendan Gregg. Basically, the mvalue is pretty similar to _total variation_ of a histogram normalized by the plot height. As to the modal test, it compares the mvalue with a predefined threshold and makes a decision about multimodality. B. Gregg recommends using 2.4 as a signal that it is worth to manually investigate the distribution by visualising its histogram. In his [Lowland multimodality detection](https://aakinshin.net/posts/lowland-multimodality-detection/) post, Andrey Akinshin has been experimenting with the algorithm and suggests to use 2.8 to reduce the false-positive rate. It's hard to say which value is the best one in the general case and you may have to adjust the modality threshold to your System Under Test.
 
-When computing the mvalue, the tool will arbitraly select a bin size following [Scott's normal reference rule.](https://en.wikipedia.org/wiki/Histogram#Scott's_normal_reference_rule) 
+### Bin sizes
+When computing the mvalue, the tool will run the calculations across two bin sizes and retain the one that returns the largest mvalue. The bin sizes that are used follow:
+1. [Scott's normal reference rule.](https://en.wikipedia.org/wiki/Histogram#Scott's_normal_reference_rule) which works well for normally distributed data;
+1. [Freedman-Diaconis rule](https://en.wikipedia.org/wiki/Histogram#Freedman%E2%80%93Diaconis_rule) which works best in the presence of skewed data;
 
-Given that the algorithm doesn't produce reliable results, when a sampler is flagged as multimodal, B. Gregg recommends to visualize its histogram. The plugin lets you generate such a graph by a few clicks after which the histogram is shown in a "Graph" tab.
+You might see that the tool is using Freedman-Diaconis option most of the time instead of the Scott option; you should not be concerned by this as the response times in performance testing are still likely to follow right-skewed distributions despite removing the upper outliers, hence Freedman-Diaconis remaining the best rule in this scenario.
+
+By selecting the Rows tab, you will see whcih rule was used and the corresponding bin size.
+
+### Histograms
+Given that the algorithm doesn't produce reliable results, when a sampler is flagged as multimodal, B. Gregg recommends to visualize its histogram. In which case the plugin lets you generate such a graph by a few clicks after which the histogram is shown in a "Graph" tab.
 
 # Usage
 ## Via the GUI
