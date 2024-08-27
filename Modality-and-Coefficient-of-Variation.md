@@ -28,7 +28,7 @@ You might see that the tool is using Freedman-Diaconis option most of the time i
 By selecting the Rows tab, you will see which rule was used and the corresponding bin size.
 
 ### Histograms
-Given that the algorithm doesn't produce reliable results, when a sampler is flagged as multimodal, B. Gregg recommends to visualize its histogram. In which case the plugin lets you generate such a graph by a few clicks after which the histogram is shown in a "Graph" tab.
+Even though Scott & Freedman-Diaconis rules are reliable, when a sampler is flagged as multimodal, it is always good to use domain knowledge and visual checks to validate the results. To perform a visual inspection, the plugin lets you generate histograms by a few clicks after which the histograms are shown in a "Graph" tab. Hopefully, this picture will help you mitigate the risk of false positives.
 
 # Usage
 ## Via the GUI
