@@ -25,7 +25,7 @@ When computing the mvalue, the tool will run the calculations across two bin siz
 
 You might see that the tool is using Freedman-Diaconis option most of the time instead of the Scott option; you should not be concerned by this as the response times in performance testing are still likely to follow right-skewed distributions despite removing the upper outliers, hence Freedman-Diaconis remaining the best rule in this scenario.
 
-By selecting the Rows tab, you will see whcih rule was used and the corresponding bin size.
+By selecting the Rows tab, you will see which rule was used and the corresponding bin size.
 
 ### Histograms
 Given that the algorithm doesn't produce reliable results, when a sampler is flagged as multimodal, B. Gregg recommends to visualize its histogram. In which case the plugin lets you generate such a graph by a few clicks after which the histogram is shown in a "Graph" tab.
