@@ -11,6 +11,8 @@ Given a Tolerated threshold that you specify, the Application Performance Index 
 ## Recommendation
 Any outliers in the raw results file can skew the APDEX score, leading to an inaccurate representation of typical user experience. That's why we recommend removing upper outliers using the [Outlier Detector plugin](https://github.com/rbourga/rbourga-jmeter-plugins/wiki/Right-Tail-Outlier-Detection) to improve the relevance of the APDEX metric. By running the APDEX analysis on the "_clean" results file, you focus on the bulk of user experiences, excluding rare, extreme cases.
 
+However, if outliers are suspected to be caused by systemic issues (e.g., server overloads), you can still calculate the APDEX on the original results file to reflect a worst-case scenario.
+
 # Usage
 ## Via the GUI
 ### Adding the calculator to a Test Plan
