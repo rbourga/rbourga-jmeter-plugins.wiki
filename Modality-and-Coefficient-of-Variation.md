@@ -4,9 +4,7 @@ It lets you specifiy thresholds that will be used for a pass/fail test.
 It presents the results in a table and lets you select samplers to generate their histogram should you wish to see their distribution to confirm the findings of the tool.
 
 ## Recommendation
-For the mvalue calculation to be reliable, outliers must first be trimmed from the results. So it is recommended to run the [Outlier Detector plugin](https://github.com/rbourga/rbourga-jmeter-plugins/wiki/Right-Tail-Outlier-Detection) over the initial results and and then execute the Modality and CoV analysis on the cleansed results.
-
-Furthermore, in order to avoid noise and variability brought by failed responses, it is better to focus on successful responses only.
+The primary goal of modality and coefficient of variation is to assess the results under normal operating conditions. As successful samplers reflect the system's true performance for valid requests, it is recommended to use the successful results file coming from the [Outlier Detector plugin](https://github.com/rbourga/rbourga-jmeter-plugins/wiki/Right-Tail-Outlier-Detection) for these calculations.
 
 ## Coefficient of Variation
 The [Coefficient of Variation (CoV)](https://en.wikipedia.org/wiki/Coefficient_of_variation) will give you the variability of your test results. A low CoV indicates a consistent and predictable application (good). The following table may serve as a guideline in your decision-making process whether the amount of variation is within a reasonable range or if it might be considered excessive:
