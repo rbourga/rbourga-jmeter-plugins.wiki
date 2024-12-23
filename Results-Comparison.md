@@ -11,9 +11,7 @@ The following table describes the possible actions that you can take given the c
 ![Cohen's d table actions](https://github.com/rbourga/rbourga-jmeter-plugins/blob/main/ResultsComparison/CohenDEffectSize/wiki/images/cohensd_table.png)
 
 ## Recommendation
-The plugin assumes both Control anď Variation results are more or less [normal](https://en.wikipedia.org/wiki/Normal_distribution). However, usually bulk test results contain outliers in the right tail which may bias the comparison. So it is recommended to remove the outliers in both A and B bulk results with the [Outlier Detector plugin](https://github.com/rbourga/rbourga-jmeter-plugins/wiki/Right-Tail-Outlier-Detection) and then run the comparison on the cleansed results.
-
-Furthermore, in order to avoid noise and variability brought by failed responses, it is better to focus on successful responses only to ensure that the comparison reflects the actual performance differences between the two sets under normal operating conditions.
+When doing baseline comparisons, it is assumed that both the Control and Variation results are taken under normal operating conditions and that the results are more or less [normal](https://en.wikipedia.org/wiki/Normal_distribution). As successful samplers reflect the system's true performance for valid requests, it is recommended to use the successful results files coming from the [Outlier Detector plugin](https://github.com/rbourga/rbourga-jmeter-plugins/wiki/Right-Tail-Outlier-Detection) for these comparisons.
 
 # Usage
 ## Via the GUI
