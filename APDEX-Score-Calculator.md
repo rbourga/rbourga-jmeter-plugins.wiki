@@ -30,11 +30,11 @@ If your target threshold is in milliseconds, then convert it to seconds before e
 
 #### Apdex Per Transaction file
 The headers of this file must contain:
-"sample_name_or_regex,apdex_target_threshold_seconds,apdex_minimum_quality_level,comments"
-* sample_name_or_regex: use sample names or regular expression. The first match wins, so if you want an exact match to win over a regex, put the exact match rule earlier in the CSV file.
-* apdex_target_threshold_seconds: if not specified or invalid, the plugin will fall back to the global default.
-* apdex_minimum_quality_level: if not specified or invalid, the plugin will fall back to the global default.
-* comments: not used by the tool, only for your reference
+sample_name_or_regex,apdex_target_threshold_seconds,apdex_minimum_quality_level,comments
+* **sample_name_or_regex**: use sample names or regular expression. The first match wins, so if you want an exact match to win over a regex, put the exact match rule earlier in the CSV file.
+* **apdex_target_threshold_seconds**: if not specified or invalid, the plugin will fall back to the global default.
+* **apdex_minimum_quality_level**: if not specified or invalid, the plugin will fall back to the global default.
+* **comments**: not used by the tool, only for your reference
 
 Any samplers where their Apdex or CoV scores do not meet these criteria shall be marked as "failed" in the results table. By changing the default values, you can be more or less forgiving.
 ### Press the Calculate button
