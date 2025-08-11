@@ -28,7 +28,7 @@ If your target threshold is in milliseconds, then convert it to seconds before e
 ### Specify your pass/fail criteria
 * **Apdex Acceptable Quality Level**: minimum score to pass (default is 0.85).
 
-#### Apdex Per Transaction file
+### Apdex Per Transaction file
 The headers of this file must contain:
 sample_name_or_regex,apdex_target_threshold_seconds,apdex_minimum_quality_level,comments
 * **sample_name_or_regex**: use sample names or regular expression. The first match wins, so if you want an exact match to win over a regex, put the exact match rule earlier in the CSV file.
