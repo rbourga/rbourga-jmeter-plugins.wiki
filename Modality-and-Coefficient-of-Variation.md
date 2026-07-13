@@ -19,7 +19,7 @@ The goal of the plugin is to detect if there are multimodes in your test results
 In order to avoid false positives on JMeter results with bins that are too small to be statistically meaningful, the tool lets you specify a minimum bin size to carry the test. When bins are less than this value, the tool will skip the modality test and mark it as "na" (not applicable) in the results table. The default value of the minimum bin size is 100ms 
 
 ### Bin sizes
-When computing the mvalue, the tool will run the calculations across two bin sizes and retain the one that returns the largest mvalue. The bin sizes that are used follow:
+When computing the mvalue, the tool will run the calculations across two bin sizes and retain the one with the largest bin size. The bin sizes that are used follow:
 1. [Scott's normal reference rule.](https://en.wikipedia.org/wiki/Histogram#Scott's_normal_reference_rule) which works well for normally distributed data;
 1. [Freedman-Diaconis rule](https://en.wikipedia.org/wiki/Histogram#Freedman%E2%80%93Diaconis_rule) which works best in the presence of skewed data;
 
@@ -40,6 +40,7 @@ Add the plugin to a Test Plan via the "Add > Non-Test Elements" menu and select 
 ### Specify the input fields
 * **MValue Threshold**: default value is 2.4 (you may have to increase this value if too much false positives are reported).
 Any samplers having their mValue equal or higher than this threshold shall be deemed to be multimodal.
+* **Minimum Bin Size (ms)**: minimum size of the bin for the modality test.
 * **Coefficient of Variation Acceptable Limit**: maximum amount of variation to pass (default is 30%).
 * **Filename**: JMeter results file (without upper outliers and failed samplers) that you want to analyze.
 
