@@ -4,7 +4,6 @@ This repo contains the following plugins that you can use to parse and analyze y
 1. [Modality & Coefficient of Variation](https://github.com/rbourga/rbourga-jmeter-plugins/wiki/Modality-and-Coefficient-of-Variation): measures the Coefficient of Variation of the test results and checks their modality.
 1. [Apdex Scores](https://github.com/rbourga/rbourga-jmeter-plugins/wiki/APDEX-Score-Calculator): measures the quality of your application by calculating the Apdex rating of the test results.
 1. [Results Comparator](https://github.com/rbourga/rbourga-jmeter-plugins/wiki/Results-Comparison): measures the difference of the performance between two test runs.
-1. [To Be Deleted](https://github.com/rbourga/rbourga-jmeter-plugins/wiki/APDEX-Score-and-Coefficient-of-Variation-Calculator)
 
 Download these plugins via the [Plugins Manager](http://jmeter-plugins.org/wiki/PluginsManager/) of JMeter.
 
