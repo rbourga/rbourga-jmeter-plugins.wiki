@@ -62,7 +62,7 @@ In the HTML file, the tool will highlight the "Small Group" rows in:
   * if < 30 rows -> orange
   * if > 30 rows -> yellow
 
-[Example](https://github.com/rbourga/rbourga-jmeter-plugins/blob/main/QualityAnalysis/Apdex/wiki/images/ApdexResults_ApdexScores.html)
+![Example](https://github.com/rbourga/rbourga-jmeter-plugins/blob/main/QualityAnalysis/Apdex/wiki/images/ApdexResults_ApdexScores.PNG)
 
 # See also
 * Apdex in [Apache JMeter Dashboard](https://jmeter.apache.org/usermanual/generating-dashboard.html).
