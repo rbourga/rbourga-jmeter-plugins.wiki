@@ -56,6 +56,11 @@ where:
 * --apdex-per-trxn: full path to your Apdex Per Transaction rules file;
 
 The tool will save the results of the computation in an HTML file with a suffix of "_ApdexScores.html" to the input filename which can be imported into CI/CD tools as well as to a csv file for import into Power Bi. It will return the number of failed samplers in the exit code, allowing to fail the build step in the CI/CD tool if the build process of the tool uses a non-zero exit code as a failed indicator.
+In the HTML file, the tool will highlight the "Small Group" rows in:
+* if failed -> red
+* if pass:
+  * if < 30 rows -> orange
+  * if > 30 rows -> yellow
 
 # See also
 * Apdex in [Apache JMeter Dashboard](https://jmeter.apache.org/usermanual/generating-dashboard.html).
